@@ -8,7 +8,7 @@ TRUSTED_KEY = "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
 ROOTS = [
     "m6aynasfq5cmfblwisgk2b449pjxqrrm-gcc-wrapper-14.2.0",
     "yswhm937rg2p3dm0xxbixkra8wb46fli-zlib-1.3.1-dev",
-    "s6fgx9l9yriif46kdp23gyjxjsnh0sn6-openjdk-headless-27.0.1.1+4",
+    "8qsf69rhrlc7vdywdmrdyhlbiar44zap-openjdk-headless-27.0.1.1+4",
     "ggjn1922ld9pw8rj7d9vmjr4p7g9f0x1-nix-static-x86_64-unknown-linux-musl-2.35.6+1",
 ]
 OUT = "/mnt/c/Users/jonpe/.gemini/antigravity/scratch/nix-bazel-rbe/nix/nix.lock.json"
