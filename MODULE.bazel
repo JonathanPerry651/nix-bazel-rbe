@@ -1,0 +1,123 @@
+module(
+    name = "nix_bazel_rbe",
+    version = "0.1.0",
+)
+
+bazel_dep(name = "aspect_bazel_lib", version = "2.22.5")
+bazel_dep(name = "bazel_remote_apis", version = "0.0.0")
+bazel_dep(name = "bazel_skylib", version = "1.9.0")
+bazel_dep(name = "cel-spec", version = "0.25.1")
+bazel_dep(name = "com_github_buildbarn_bb_remote_execution")
+bazel_dep(name = "com_github_buildbarn_bb_storage")
+bazel_dep(name = "com_github_buildbarn_go_xdr")
+bazel_dep(name = "gazelle", version = "0.51.3")
+bazel_dep(name = "jsonnet_go", version = "0.22.0")
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "protobuf", version = "35.0")
+bazel_dep(name = "rules_cc", version = "0.2.17")
+bazel_dep(name = "rules_go", version = "0.63.0")
+bazel_dep(name = "rules_java", version = "9.6.1")
+bazel_dep(name = "rules_jsonnet", version = "0.7.2")
+bazel_dep(name = "rules_pkg", version = "1.2.0")
+bazel_dep(name = "rules_shell", version = "0.8.0")
+bazel_dep(name = "toolchains_llvm", version = "1.7.0")
+
+git_override(
+    module_name = "bazel_remote_apis",
+    commit = "becdd8f9ff811df88a22d3eadd6341753d51d167",
+    patches = ["//:patches/bazel_remote_apis/upstream-pr-378.diff"],
+    remote = "https://github.com/bazelbuild/remote-apis.git",
+)
+
+git_override(
+    module_name = "com_github_buildbarn_bb_remote_execution",
+    commit = "236bcd95eb8fd2136807f8f6b47093639311a9f1",
+    patch_strip = 1,
+    patches = ["//:patches/bb_remote_execution/nix_store_runner.diff"],
+    remote = "https://github.com/buildbarn/bb-remote-execution.git",
+)
+
+git_override(
+    module_name = "com_github_buildbarn_bb_storage",
+    commit = "6ded598f64a3a92cfae0bc7de6d33bedc660f635",
+    remote = "https://github.com/buildbarn/bb-storage.git",
+)
+
+git_override(
+    module_name = "com_github_buildbarn_go_xdr",
+    commit = "a2095890273efee7f8bb2b0007914f8b66398c57",
+    remote = "https://github.com/buildbarn/go-xdr.git",
+)
+
+git_override(
+    module_name = "rules_antlr",
+    commit = "89a29cca479363a5aee53e203719510bdc6be6ff",
+    patches = [
+        "//:patches/rules_antlr/antlr-4.10.diff",
+        "//:patches/rules_antlr/bzlmod.diff",
+        "//:patches/rules_antlr/load.diff",
+    ],
+    remote = "https://github.com/marcohu/rules_antlr.git",
+)
+
+single_version_override(
+    module_name = "toolchains_llvm",
+    patches = ["//:patches/toolchains_llvm/non-root.diff"],
+)
+
+go_sdk = use_extension("@rules_go//go:extensions.bzl", "go_sdk")
+go_sdk.from_file(go_mod = "//:go.mod")
+
+go_deps = use_extension("@gazelle//:extensions.bzl", "go_deps")
+go_deps.from_file(go_mod = "//:go.mod")
+use_repo(
+    go_deps,
+    "cc_mvdan_gofumpt",
+    "com_github_bazelbuild_buildtools",
+    "com_github_bazelbuild_remote_apis",
+    "com_github_klauspost_compress",
+    "com_github_stretchr_testify",
+    "org_golang_google_genproto_googleapis_bytestream",
+    "org_golang_google_grpc",
+    "org_golang_google_protobuf",
+    "org_golang_x_lint",
+    "org_golang_x_sync",
+    "org_uber_go_mock",
+)
+
+go_deps_dev = use_extension("@gazelle//:extensions.bzl", "go_deps", dev_dependency = True)
+go_deps_dev.gazelle_override(
+    build_file_generation = "on",
+    path = "github.com/cncf/xds/go",
+)
+go_deps_dev.module_override(
+    patches = ["@com_github_buildbarn_bb_storage//:patches/com_github_grpc_ecosystem_go_grpc_prometheus/client-metrics-prevent-handled-twice.diff"],
+    path = "github.com/grpc-ecosystem/go-grpc-prometheus",
+)
+go_deps_dev.module_override(
+    patches = ["@com_github_buildbarn_bb_storage//:patches/org_golang_x_sys/o-search.diff"],
+    path = "golang.org/x/sys",
+)
+go_deps_dev.module_override(
+    patches = ["@com_github_buildbarn_bb_storage//:patches/org_golang_google_genproto_googleapis_bytestream/service-registrar.diff"],
+    path = "google.golang.org/genproto/googleapis/bytestream",
+)
+go_deps_dev.module_override(
+    patches = [
+        "@com_github_buildbarn_bb_storage//:patches/org_uber_go_mock/generics.diff",
+        "@com_github_buildbarn_bb_storage//:patches/org_uber_go_mock/mocks-for-funcs.diff",
+    ],
+    path = "go.uber.org/mock",
+)
+
+llvm = use_extension("@toolchains_llvm//toolchain/extensions:llvm.bzl", "llvm", dev_dependency = True)
+llvm.toolchain(
+    llvm_version = "17.0.6",
+)
+
+nix = use_extension("//bazel/nix:extensions.bzl", "nix")
+nix.from_lock(
+    name = "nix_nixpkgs",
+    lock = "//nix:nix.lock.json",
+)
+use_repo(nix, "nix_nixpkgs")

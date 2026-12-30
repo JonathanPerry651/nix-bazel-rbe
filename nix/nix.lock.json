@@ -1,0 +1,692 @@
+{
+  "cacheUrl": "https://cache.nixos.org",
+  "trustedPubKey": "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=",
+  "roots": [
+    "m6aynasfq5cmfblwisgk2b449pjxqrrm-gcc-wrapper-14.2.0",
+    "yswhm937rg2p3dm0xxbixkra8wb46fli-zlib-1.3.1-dev",
+    "s6fgx9l9yriif46kdp23gyjxjsnh0sn6-openjdk-headless-27.0.1.1+4",
+    "ggjn1922ld9pw8rj7d9vmjr4p7g9f0x1-nix-static-x86_64-unknown-linux-musl-2.35.6+1"
+  ],
+  "packages": {
+    "1lylilhkifh82mfqgpyk1pfyydfx3pc3-libjpeg-turbo-3.2.1": {
+      "storeName": "1lylilhkifh82mfqgpyk1pfyydfx3pc3-libjpeg-turbo-3.2.1",
+      "storePath": "/nix/store/1lylilhkifh82mfqgpyk1pfyydfx3pc3-libjpeg-turbo-3.2.1",
+      "url": "nar/17h6dfylqd1bflgw3snvaxyavbrmq3bfzai32dqwjk8b515xsyhi.nar.zst",
+      "compression": "zstd",
+      "fileHash": "sha256:12cgk77q286hpbxxsx4gpk14rvb6dsqjscclra0ps518v61vm47i",
+      "fileSize": 463547,
+      "narHash": "sha256:17h6dfylqd1bflgw3snvaxyavbrmq3bfzai32dqwjk8b515xsyhi",
+      "narSize": 2089128,
+      "references": [
+        "ac5h8lk39s9f5i01hb2q977q236md5bh-glibc-2.44-94"
+      ],
+      "sig": "cache.nixos.org-1:KmBy5LfwbWHAmK9WKUvwtus2/qpKKC9L61382Fr61jC+Wm6CIsT5s8x7PUfetbY6shdmuF5gVl905hlaQmlYDA=="
+    },
+    "1nf397syxaalj04p5gimn0h6p0g4fxcq-gcc-14.2.0": {
+      "storeName": "1nf397syxaalj04p5gimn0h6p0g4fxcq-gcc-14.2.0",
+      "storePath": "/nix/store/1nf397syxaalj04p5gimn0h6p0g4fxcq-gcc-14.2.0",
+      "url": "nar/12d96xnk7j0did5s6v1dcjrsk9f8jn6zncq3fs8yc3xd6zk8j248.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:12d96xnk7j0did5s6v1dcjrsk9f8jn6zncq3fs8yc3xd6zk8j248",
+      "fileSize": 57039352,
+      "narHash": "sha256:0axss53i8ar6v5k5zhfslqj9hs6bj6678bvxfabf8w9qxspymnpw",
+      "narSize": 255777168,
+      "references": [
+        "1nf397syxaalj04p5gimn0h6p0g4fxcq-gcc-14.2.0",
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "b6mjyiadysqlh7nps52faznnqmp32604-zlib-1.3.1",
+        "dc9s2cqvwslmx5lsfidnn60v9af044zw-glibc-2.40-66-dev",
+        "fm7bc2z0d1wkk6hq925h8803wfl3pb9g-isl-0.20",
+        "hh698a2nnpqr47lh52n26wi8fiah3hid-gcc-13.3.0-lib",
+        "k3r7ixfmwrzsww883knj3zhxh9hg0ljz-gcc-14.2.0-lib",
+        "sqib6gfcgyxhv6cqwgb57prila41c575-libmpc-1.3.1",
+        "sxh73xj9wphjldm8axwm2s0hijylp6wx-mpfr-4.2.1",
+        "zpwp6k2kldm84ql88sj1q0i8iyivi7ms-gmp-with-cxx-6.3.0"
+      ],
+      "sig": "cache.nixos.org-1:ZplRxbCR43gyZtQBxCH2yrPbwpIqNeI2BMW8w6acv/8mArHyvbabksXoXvXPMLzI3zdXV0THypPCwFU/pdqGAg=="
+    },
+    "2745pvn6cv32yn9gp2rlqiqhqgs01pb5-libunistring-1.2": {
+      "storeName": "2745pvn6cv32yn9gp2rlqiqhqgs01pb5-libunistring-1.2",
+      "storePath": "/nix/store/2745pvn6cv32yn9gp2rlqiqhqgs01pb5-libunistring-1.2",
+      "url": "nar/159j6hflvgq2hng1xm90ssr6rjflky16ydhl7fv022aahw1a8wq1.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:159j6hflvgq2hng1xm90ssr6rjflky16ydhl7fv022aahw1a8wq1",
+      "fileSize": 417896,
+      "narHash": "sha256:101agqsm7hph5xj9gfg40rm7npfdfrq3a2vp7qnzr9aj486qm7sr",
+      "narSize": 1856616,
+      "references": [
+        "2745pvn6cv32yn9gp2rlqiqhqgs01pb5-libunistring-1.2"
+      ],
+      "sig": "cache.nixos.org-1:xXzwj90HbdE6ttKQjDwb0Mou8BvTPk8B/w34hRJ1eh1YvqceWhsfIEs6MPPsLE9A6GXpreg6P+5rEPwTg20WAA=="
+    },
+    "36cxz4bnx0cdyy7q9abr34p26qw0rbn7-binutils-2.43.1": {
+      "storeName": "36cxz4bnx0cdyy7q9abr34p26qw0rbn7-binutils-2.43.1",
+      "storePath": "/nix/store/36cxz4bnx0cdyy7q9abr34p26qw0rbn7-binutils-2.43.1",
+      "url": "nar/0wgzxwh2xygq7mc3r6zz52c6lfrar672xfbxj8qpwrhfj1yaz1yd.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:0wgzxwh2xygq7mc3r6zz52c6lfrar672xfbxj8qpwrhfj1yaz1yd",
+      "fileSize": 4839448,
+      "narHash": "sha256:0784pqqwkr61laqc2c848zdvgf9b0yv7q6dls5mrwilz8fpvklav",
+      "narSize": 31560232,
+      "references": [
+        "36cxz4bnx0cdyy7q9abr34p26qw0rbn7-binutils-2.43.1",
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "b6mjyiadysqlh7nps52faznnqmp32604-zlib-1.3.1",
+        "hh698a2nnpqr47lh52n26wi8fiah3hid-gcc-13.3.0-lib",
+        "j63dpk7bqb5w6argaiwhjlrslgcgl7zy-binutils-2.43.1-lib"
+      ],
+      "sig": "cache.nixos.org-1:eSI/932vftYxprE4liJw2hrD1BbNKnfSh2w+oJ8oGg0B5lmtbGHUrgsHH22ygA2Ul+Y1SVpWKkDwRlcTyMSyDw=="
+    },
+    "50c91d85lbrhy84n8vq97kq4bgdjqb43-xgcc-16.2.0-libgcc": {
+      "storeName": "50c91d85lbrhy84n8vq97kq4bgdjqb43-xgcc-16.2.0-libgcc",
+      "storePath": "/nix/store/50c91d85lbrhy84n8vq97kq4bgdjqb43-xgcc-16.2.0-libgcc",
+      "url": "nar/0ik4x86wi4hx5a19m0hrqb82v8pwywwk872j6xqs6cbsmirmckm4.nar.zst",
+      "compression": "zstd",
+      "fileHash": "sha256:1z4jq4c736gv4fqq7ijxhkbii3590lkkjvf51cml2wmr2xfscj19",
+      "fileSize": 75582,
+      "narHash": "sha256:0ik4x86wi4hx5a19m0hrqb82v8pwywwk872j6xqs6cbsmirmckm4",
+      "narSize": 153824,
+      "references": [],
+      "sig": "cache.nixos.org-1:QYBvr2ONepO7bnZOwzhoXBO0CLdCVQihZWhh2pI/ik+NoMA7W2bLl49z+YYJRoWDOp/bGQuOIsGAztsGejgjDg=="
+    },
+    "5fyihpawb075p85ya1xb5ss9s2w0jrbk-pcre2-10.44": {
+      "storeName": "5fyihpawb075p85ya1xb5ss9s2w0jrbk-pcre2-10.44",
+      "storePath": "/nix/store/5fyihpawb075p85ya1xb5ss9s2w0jrbk-pcre2-10.44",
+      "url": "nar/0kf81ycb7bhjmidshiy8z1lmymvcgg0491hy5iyqkpznkk466w9n.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:0kf81ycb7bhjmidshiy8z1lmymvcgg0491hy5iyqkpznkk466w9n",
+      "fileSize": 463572,
+      "narHash": "sha256:0vpbxz8310bw1qxzl196abgqv0z69lspjiy7hq6ydkpcwfk35i9f",
+      "narSize": 1901840,
+      "references": [
+        "5fyihpawb075p85ya1xb5ss9s2w0jrbk-pcre2-10.44",
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66"
+      ],
+      "sig": "cache.nixos.org-1:l5dYodHOdML7XFK/8dYvzubSI9toWOaeTquAjl+y7ekCcSmCVGSxMv6Ob18/+2VeTxf8nCcIWbUp9Z56CAe0AQ=="
+    },
+    "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66": {
+      "storeName": "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+      "storePath": "/nix/store/5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+      "url": "nar/0lvx6w1rg50ssyhzrikcdfrh03v9grvwsf9nlxvwc6j8bkl8xr3d.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:0lvx6w1rg50ssyhzrikcdfrh03v9grvwsf9nlxvwc6j8bkl8xr3d",
+      "fileSize": 6533868,
+      "narHash": "sha256:1hl3ib594nf98cn5dnl2ln6m9afvhzhlzs0wjhbx0bibsczimjac",
+      "narSize": 30220560,
+      "references": [
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "c47b963idja6h1d8n91pf28v2jcq96kp-libidn2-2.3.7",
+        "y4d9iir0yqmrcswaqfi368d8m1rkv14s-xgcc-13.3.0-libgcc"
+      ],
+      "sig": "cache.nixos.org-1:rhiXR3s4E64/iaOn77zueVtQ8o342KoU17Q+pDe5wDqxGoiQKJAIxTi6fygKCQjHux4agsm7IrHT39hXcq8qBw=="
+    },
+    "6r9c4fhs945br8y1nmcy3xrnnm2dj00n-gmp-with-cxx-6.3.0": {
+      "storeName": "6r9c4fhs945br8y1nmcy3xrnnm2dj00n-gmp-with-cxx-6.3.0",
+      "storePath": "/nix/store/6r9c4fhs945br8y1nmcy3xrnnm2dj00n-gmp-with-cxx-6.3.0",
+      "url": "nar/0crhrhk7llnd6m928xpd00ksvdv2aj2z8494s7rcvbby721prcmj.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:0crhrhk7llnd6m928xpd00ksvdv2aj2z8494s7rcvbby721prcmj",
+      "fileSize": 277808,
+      "narHash": "sha256:0vx744v94iwflajbykizsqai2czvhhac3q2falgl8fylfzhjsknw",
+      "narSize": 767024,
+      "references": [
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "6r9c4fhs945br8y1nmcy3xrnnm2dj00n-gmp-with-cxx-6.3.0",
+        "hh698a2nnpqr47lh52n26wi8fiah3hid-gcc-13.3.0-lib"
+      ],
+      "sig": "cache.nixos.org-1:wzv6ZBSS9QjDr51SoXzsgt9c+BdrjsMnxIVNC27ZyIfZEX7QD2m9qLH5Y96NurkPA1TtTXneRhdAXMAaoQH1Bw=="
+    },
+    "91ml0bpfiz3240sq6vdqxjg6zx1bhvx6-zlib-1.4": {
+      "storeName": "91ml0bpfiz3240sq6vdqxjg6zx1bhvx6-zlib-1.4",
+      "storePath": "/nix/store/91ml0bpfiz3240sq6vdqxjg6zx1bhvx6-zlib-1.4",
+      "url": "nar/0vsd6n9bw5x8f18y3b11g2y8li856mrv2vdafxpza3wd4pia3mzk.nar.zst",
+      "compression": "zstd",
+      "fileHash": "sha256:03n8jv97425inqxi8sc690hwbbccwrh912nv99x55g108p2q0jk5",
+      "fileSize": 63996,
+      "narHash": "sha256:0vsd6n9bw5x8f18y3b11g2y8li856mrv2vdafxpza3wd4pia3mzk",
+      "narSize": 147048,
+      "references": [
+        "ac5h8lk39s9f5i01hb2q977q236md5bh-glibc-2.44-94"
+      ],
+      "sig": "cache.nixos.org-1:NQ7byMQ9pkWkbxH3CFN/H++Medmgl9/Cp8/U885YT+6PyhG0LTbW9X2U5r1HrpuDGmzW+cF6fLwQdFpUGPA6BQ=="
+    },
+    "ac5h8lk39s9f5i01hb2q977q236md5bh-glibc-2.44-94": {
+      "storeName": "ac5h8lk39s9f5i01hb2q977q236md5bh-glibc-2.44-94",
+      "storePath": "/nix/store/ac5h8lk39s9f5i01hb2q977q236md5bh-glibc-2.44-94",
+      "url": "nar/1c2ag7qgqp6jkzfhfsrfpn1j1dzvbcj69q9z6dn92wbpfl7y4mjn.nar.zst",
+      "compression": "zstd",
+      "fileHash": "sha256:1khjdkh76031vj3z90karfxap37q8043nvzpy1qjf87v2a2ff73s",
+      "fileSize": 7893306,
+      "narHash": "sha256:1c2ag7qgqp6jkzfhfsrfpn1j1dzvbcj69q9z6dn92wbpfl7y4mjn",
+      "narSize": 46943320,
+      "references": [
+        "50c91d85lbrhy84n8vq97kq4bgdjqb43-xgcc-16.2.0-libgcc",
+        "ac5h8lk39s9f5i01hb2q977q236md5bh-glibc-2.44-94",
+        "n2w6jw5ziyy1xwlp038b1j03k1z6xqw1-libidn2-2.3.8"
+      ],
+      "sig": "cache.nixos.org-1:7HVasb9fiPtSpn9iKWxL9Ue+2OUBVludH0sndSCyPs/JjK2NyiGK22TJcaBWKPsQh1TymnLbTJUgY6Gk4W4YDA=="
+    },
+    "af9maxy67fsdn8viwdnx17pi7icz9i33-openssl-static-x86_64-unknown-linux-musl-3.5.10-etc": {
+      "storeName": "af9maxy67fsdn8viwdnx17pi7icz9i33-openssl-static-x86_64-unknown-linux-musl-3.5.10-etc",
+      "storePath": "/nix/store/af9maxy67fsdn8viwdnx17pi7icz9i33-openssl-static-x86_64-unknown-linux-musl-3.5.10-etc",
+      "url": "nar/0vv16f3v1p9cxfydsw5ajn4fxnaddcnngdb437y1avys90y4mnla.nar.zst",
+      "compression": "zstd",
+      "fileHash": "sha256:0slz9jirscvn8wmx51j0f0z30lap03gy9whq71zxddfi53zmdfa5",
+      "fileSize": 5169,
+      "narHash": "sha256:0vv16f3v1p9cxfydsw5ajn4fxnaddcnngdb437y1avys90y4mnla",
+      "narSize": 27048,
+      "references": [],
+      "sig": "cache.nixos.org-1:bTAxzMFWM27HG2E3e4a33xn5Mnk7syft9EuAFD11w8GSxUBfl6Antl50h5NRvXAGVZ2yw70F2vkO+Lj4QjuuDw=="
+    },
+    "b5m28ldipl5wlhzh92jlcl1r1qph3a7k-acl-2.3.2": {
+      "storeName": "b5m28ldipl5wlhzh92jlcl1r1qph3a7k-acl-2.3.2",
+      "storePath": "/nix/store/b5m28ldipl5wlhzh92jlcl1r1qph3a7k-acl-2.3.2",
+      "url": "nar/1iaisxvn7ricwwzvlalg8xyr82w2yxgggihqq5sj8f2hxxms5v36.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:1iaisxvn7ricwwzvlalg8xyr82w2yxgggihqq5sj8f2hxxms5v36",
+      "fileSize": 25456,
+      "narHash": "sha256:08idgbvw8cc73j69al26wljdhzwk5rflij9vril61vqyyyxdpc8k",
+      "narSize": 128224,
+      "references": [
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "b5m28ldipl5wlhzh92jlcl1r1qph3a7k-acl-2.3.2",
+        "kg3qpx6z28js0ycsssgnp7awxcjyv1c6-attr-2.5.2"
+      ],
+      "sig": "cache.nixos.org-1:ec0ijajAP+z1HvqZL2GHixb80tn1Ws9hwIsj8AkYWd98gPj3hsIZ5xDC42tC72jfCmbOSTab0yAZ32WZI663Dg=="
+    },
+    "b6mjyiadysqlh7nps52faznnqmp32604-zlib-1.3.1": {
+      "storeName": "b6mjyiadysqlh7nps52faznnqmp32604-zlib-1.3.1",
+      "storePath": "/nix/store/b6mjyiadysqlh7nps52faznnqmp32604-zlib-1.3.1",
+      "url": "nar/07m17wiirfhyf7hddnvlrfsv5wx7wxbcq9y47d4c5zg9vcrsvigh.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:07m17wiirfhyf7hddnvlrfsv5wx7wxbcq9y47d4c5zg9vcrsvigh",
+      "fileSize": 56640,
+      "narHash": "sha256:07q4gqpj7rp3j09q3nmszk1327s6z0csp0dl6gl3hh03livvlw7j",
+      "narSize": 128168,
+      "references": [
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66"
+      ],
+      "sig": "cache.nixos.org-1:DL/rVTHVVKkpwGVLEzJ5HDnQHG+Joj4jyUz/MelQHNC3073FsppeSb6bduhpqM0TgfrVE9zv5Nknd+L/rSVWDw=="
+    },
+    "bw67x2q2qvhwkx8mgcpnnh5zpf709m1h-binutils-wrapper-2.43.1": {
+      "storeName": "bw67x2q2qvhwkx8mgcpnnh5zpf709m1h-binutils-wrapper-2.43.1",
+      "storePath": "/nix/store/bw67x2q2qvhwkx8mgcpnnh5zpf709m1h-binutils-wrapper-2.43.1",
+      "url": "nar/0hf9h62j4w3xnzifjj0lwscql5nfgd1rgz6z7rb9g2nlrwifbssp.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:0hf9h62j4w3xnzifjj0lwscql5nfgd1rgz6z7rb9g2nlrwifbssp",
+      "fileSize": 7940,
+      "narHash": "sha256:17lhg8r624p1q5828pgsryml8s8gbhj71p4pczcs675vh9qvyfj7",
+      "narSize": 53480,
+      "references": [
+        "36cxz4bnx0cdyy7q9abr34p26qw0rbn7-binutils-2.43.1",
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "bw67x2q2qvhwkx8mgcpnnh5zpf709m1h-binutils-wrapper-2.43.1",
+        "dc9s2cqvwslmx5lsfidnn60v9af044zw-glibc-2.40-66-dev",
+        "f8bb29v1w8mhkkxc15xan6mxvbkcbg3s-coreutils-9.5",
+        "jwz66z1dv8mh0jy0bii3x805wyhi20yr-glibc-2.40-66-bin",
+        "mjhcjikhxps97mq5z54j4gjjfzgmsir5-bash-5.2p37",
+        "pdffvncf4d6rjw0xd8s0hi5q70c13s54-expand-response-params"
+      ],
+      "sig": "cache.nixos.org-1:qOq+3S3SWRJoCczBm8OuuLNUqJpi9KHJNpHL1tDJ9KzUHFOQhEAzKqPCiLJ03g/nH/tK4OxW5FmTPR6ug3B+Cw=="
+    },
+    "c47b963idja6h1d8n91pf28v2jcq96kp-libidn2-2.3.7": {
+      "storeName": "c47b963idja6h1d8n91pf28v2jcq96kp-libidn2-2.3.7",
+      "storePath": "/nix/store/c47b963idja6h1d8n91pf28v2jcq96kp-libidn2-2.3.7",
+      "url": "nar/0smpblgkm2ddlxf1nnyfllvyn9cxm68s9m5508jn8l0zlyk73kbr.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:0smpblgkm2ddlxf1nnyfllvyn9cxm68s9m5508jn8l0zlyk73kbr",
+      "fileSize": 89840,
+      "narHash": "sha256:0gnzyyn3k5hb2jn00bcdamklczsv79ilbr8kp3741vhf5svhgg6l",
+      "narSize": 361096,
+      "references": [
+        "2745pvn6cv32yn9gp2rlqiqhqgs01pb5-libunistring-1.2",
+        "c47b963idja6h1d8n91pf28v2jcq96kp-libidn2-2.3.7"
+      ],
+      "sig": "cache.nixos.org-1:AZhzsbC7CEtWYdFcDkUgzG14OX11wD9BmprerVtQ1Od4l+DWC/XljUoR/Yk3VTOdPjU6jiTJfSRpY2rn9wrYCQ=="
+    },
+    "czg97vr7ij1mxnvjp36iqgs0v676khmg-gcc-16.2.0-lib": {
+      "storeName": "czg97vr7ij1mxnvjp36iqgs0v676khmg-gcc-16.2.0-lib",
+      "storePath": "/nix/store/czg97vr7ij1mxnvjp36iqgs0v676khmg-gcc-16.2.0-lib",
+      "url": "nar/1wxkzzmflpmr7jbxq5fq27mhq1j9zpl575rdrbmhq0iicz7ds7d0.nar.zst",
+      "compression": "zstd",
+      "fileHash": "sha256:0j5yg4ka45ss1da9dipb8k6s2q3j6k5ij79rqqh6835fhdyby370",
+      "fileSize": 2158963,
+      "narHash": "sha256:1wxkzzmflpmr7jbxq5fq27mhq1j9zpl575rdrbmhq0iicz7ds7d0",
+      "narSize": 10156496,
+      "references": [
+        "ac5h8lk39s9f5i01hb2q977q236md5bh-glibc-2.44-94",
+        "czg97vr7ij1mxnvjp36iqgs0v676khmg-gcc-16.2.0-lib",
+        "pfxh26gcfk9sk2vih27r0r85w4h5xdzy-gcc-16.2.0-libgcc"
+      ],
+      "sig": "cache.nixos.org-1:PNoisSBRdopYwRDCfR6WGN6nZxALjl8AqGdbPo/62NTophq39SQifyTGI2IpnG8bvquhcvS2hHYsoaluRXV0Dw=="
+    },
+    "dc9s2cqvwslmx5lsfidnn60v9af044zw-glibc-2.40-66-dev": {
+      "storeName": "dc9s2cqvwslmx5lsfidnn60v9af044zw-glibc-2.40-66-dev",
+      "storePath": "/nix/store/dc9s2cqvwslmx5lsfidnn60v9af044zw-glibc-2.40-66-dev",
+      "url": "nar/0ffp8jbc4i32z78j114763z60jhkcwca0lnklrf4ap2ajhmlyj4w.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:0ffp8jbc4i32z78j114763z60jhkcwca0lnklrf4ap2ajhmlyj4w",
+      "fileSize": 366616,
+      "narHash": "sha256:0rjj8hai8fx7pscybgwnsjslm6npppbj7wj6qpxlrclv4sbvx6a4",
+      "narSize": 2427368,
+      "references": [
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "jwz66z1dv8mh0jy0bii3x805wyhi20yr-glibc-2.40-66-bin",
+        "mczv91b9ysb0s6dx7vj5vc0133gfzpk3-linux-headers-6.10"
+      ],
+      "sig": "cache.nixos.org-1:6SGw/vJ9BMYyxpkEumtaDopqfBXgp7zrow/W6GpLb/qZorD8DVW46D/HLUBT1mJgvQD+Jy7R/0DN8yhgSu+gBA=="
+    },
+    "f8bb29v1w8mhkkxc15xan6mxvbkcbg3s-coreutils-9.5": {
+      "storeName": "f8bb29v1w8mhkkxc15xan6mxvbkcbg3s-coreutils-9.5",
+      "storePath": "/nix/store/f8bb29v1w8mhkkxc15xan6mxvbkcbg3s-coreutils-9.5",
+      "url": "nar/1i65fsfj4ka4pakx41y6f7icrgw3rmxrf2vhyycy7mzgp6ana80l.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:1i65fsfj4ka4pakx41y6f7icrgw3rmxrf2vhyycy7mzgp6ana80l",
+      "fileSize": 539980,
+      "narHash": "sha256:0jb192cs2p4xpf60hzzr68yqkgsdalzh7lch86z9901f5s4nl698",
+      "narSize": 1481256,
+      "references": [
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "6r9c4fhs945br8y1nmcy3xrnnm2dj00n-gmp-with-cxx-6.3.0",
+        "b5m28ldipl5wlhzh92jlcl1r1qph3a7k-acl-2.3.2",
+        "f8bb29v1w8mhkkxc15xan6mxvbkcbg3s-coreutils-9.5",
+        "kg3qpx6z28js0ycsssgnp7awxcjyv1c6-attr-2.5.2"
+      ],
+      "sig": "cache.nixos.org-1:OePAVwE04fXWpkGA+azpg6tyccPT0cCeWurEHGmHeydbyFYH4mjV1uC7M67Zrj44a2oozgsuTZr6192kukLjAg=="
+    },
+    "fm7bc2z0d1wkk6hq925h8803wfl3pb9g-isl-0.20": {
+      "storeName": "fm7bc2z0d1wkk6hq925h8803wfl3pb9g-isl-0.20",
+      "storePath": "/nix/store/fm7bc2z0d1wkk6hq925h8803wfl3pb9g-isl-0.20",
+      "url": "nar/18s86bbjnnwjk5963inadbmfn8ck748v9fjp2m5ahk30vqqj20wi.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:18s86bbjnnwjk5963inadbmfn8ck748v9fjp2m5ahk30vqqj20wi",
+      "fileSize": 698332,
+      "narHash": "sha256:12k5hbjya6qqddsh075h0idq85wmc0hjmajnjg8qhyl4bpwl627g",
+      "narSize": 2630368,
+      "references": [
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "fm7bc2z0d1wkk6hq925h8803wfl3pb9g-isl-0.20",
+        "zpwp6k2kldm84ql88sj1q0i8iyivi7ms-gmp-with-cxx-6.3.0"
+      ],
+      "sig": "cache.nixos.org-1:jljoWhTvQEiPEQ7Xp4Q/q7MHb3mbU9QITYaYN6fO1hIhV/SQRbhZ65aQbtKz2B7JZWr0Z0LZav5dNuQAyMR5Cg=="
+    },
+    "ggjn1922ld9pw8rj7d9vmjr4p7g9f0x1-nix-static-x86_64-unknown-linux-musl-2.35.6+1": {
+      "storeName": "ggjn1922ld9pw8rj7d9vmjr4p7g9f0x1-nix-static-x86_64-unknown-linux-musl-2.35.6+1",
+      "storePath": "/nix/store/ggjn1922ld9pw8rj7d9vmjr4p7g9f0x1-nix-static-x86_64-unknown-linux-musl-2.35.6+1",
+      "url": "nar/0lkizby6hgsjjdzkbvi2lwqk783zq3943rcanym807mnnhkylhlc.nar.zst",
+      "compression": "zstd",
+      "fileHash": "sha256:053v27qn312rn55djzlznkqra25rfd0f4im77d9m3xlffa5hcngw",
+      "fileSize": 14516112,
+      "narHash": "sha256:0lkizby6hgsjjdzkbvi2lwqk783zq3943rcanym807mnnhkylhlc",
+      "narSize": 47213248,
+      "references": [
+        "af9maxy67fsdn8viwdnx17pi7icz9i33-openssl-static-x86_64-unknown-linux-musl-3.5.10-etc",
+        "ggjn1922ld9pw8rj7d9vmjr4p7g9f0x1-nix-static-x86_64-unknown-linux-musl-2.35.6+1",
+        "zv6j4bwpp57kg490f9vawvyyws6b12i2-publicsuffix-list-static-0-unstable-2026-12-01"
+      ],
+      "sig": "cache.nixos.org-1:qgt/2I12/vr2nS9TxPnPLSrDbTB/0kWtFB1OMzn2f07eAhj/MpVOB93JaO988N0WvC2z8MIBNo43g4FGjtNODw=="
+    },
+    "hh698a2nnpqr47lh52n26wi8fiah3hid-gcc-13.3.0-lib": {
+      "storeName": "hh698a2nnpqr47lh52n26wi8fiah3hid-gcc-13.3.0-lib",
+      "storePath": "/nix/store/hh698a2nnpqr47lh52n26wi8fiah3hid-gcc-13.3.0-lib",
+      "url": "nar/1d047i6z7gq9z0p5g4xz3sgrppxzk56gbm5mc2rmpa2c51j6gd7y.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:1d047i6z7gq9z0p5g4xz3sgrppxzk56gbm5mc2rmpa2c51j6gd7y",
+      "fileSize": 1900008,
+      "narHash": "sha256:0l1v0n8xgqk2qivzr6fp050lxy9q7h71q2gasw3j2l9qn9fyy804",
+      "narSize": 9094744,
+      "references": [
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "hh698a2nnpqr47lh52n26wi8fiah3hid-gcc-13.3.0-lib",
+        "mkhhjfg2isjbfx87dz191bzpnwx1bbr9-gcc-13.3.0-libgcc"
+      ],
+      "sig": "cache.nixos.org-1:v80awOAKBzNxMMtU5J/ctOQWWh0/pOwJyKEtjk3IKBz+5dbB2qtNs5iyXjj60+J455SXspI1vHLNVoxrlnsSAw=="
+    },
+    "j63dpk7bqb5w6argaiwhjlrslgcgl7zy-binutils-2.43.1-lib": {
+      "storeName": "j63dpk7bqb5w6argaiwhjlrslgcgl7zy-binutils-2.43.1-lib",
+      "storePath": "/nix/store/j63dpk7bqb5w6argaiwhjlrslgcgl7zy-binutils-2.43.1-lib",
+      "url": "nar/1x47r7k9bahpl9m7a8lb98ip69zwjh5adjiljba6g2wncbavkwnz.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:1x47r7k9bahpl9m7a8lb98ip69zwjh5adjiljba6g2wncbavkwnz",
+      "fileSize": 626408,
+      "narHash": "sha256:1l198rn88p5niar1ya6afcrrjci0wqs9ahakg1dj1a3kk4b2mwld",
+      "narSize": 2912192,
+      "references": [
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "b6mjyiadysqlh7nps52faznnqmp32604-zlib-1.3.1",
+        "j63dpk7bqb5w6argaiwhjlrslgcgl7zy-binutils-2.43.1-lib"
+      ],
+      "sig": "cache.nixos.org-1:+PpUYadq2evO11/ZCBAShQzVDxvdmfiad2GudMmz8nRlIQBoBGrVifgikOg1ZnDbdFiltB4swd7qzUbtfI3pCw=="
+    },
+    "jwz66z1dv8mh0jy0bii3x805wyhi20yr-glibc-2.40-66-bin": {
+      "storeName": "jwz66z1dv8mh0jy0bii3x805wyhi20yr-glibc-2.40-66-bin",
+      "storePath": "/nix/store/jwz66z1dv8mh0jy0bii3x805wyhi20yr-glibc-2.40-66-bin",
+      "url": "nar/1k4zay0lmc0q2cbpgvlvzzvjigmk3yw663w5rn5a6r9p5m20r6zw.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:1k4zay0lmc0q2cbpgvlvzzvjigmk3yw663w5rn5a6r9p5m20r6zw",
+      "fileSize": 700796,
+      "narHash": "sha256:1h5z8zyy0sj80zihz2nvm6acnwj57qmllip351218j30gzkc3s5w",
+      "narSize": 2781944,
+      "references": [
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "jwz66z1dv8mh0jy0bii3x805wyhi20yr-glibc-2.40-66-bin",
+        "y4d9iir0yqmrcswaqfi368d8m1rkv14s-xgcc-13.3.0-libgcc"
+      ],
+      "sig": "cache.nixos.org-1:BgzL2e6/2F7MAJyEDxTCqIb9vkImM6T1l5plg5JKKtXelZIPJZgLlMpZrgGB6O8XAhMJ9O5XtYpNwZsjXpPJBg=="
+    },
+    "k3r7ixfmwrzsww883knj3zhxh9hg0ljz-gcc-14.2.0-lib": {
+      "storeName": "k3r7ixfmwrzsww883knj3zhxh9hg0ljz-gcc-14.2.0-lib",
+      "storePath": "/nix/store/k3r7ixfmwrzsww883knj3zhxh9hg0ljz-gcc-14.2.0-lib",
+      "url": "nar/10l3grbs1nvidc4qzzpl796ch35vh6gvlz1jrj6ma0fr5qf7y5d3.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:10l3grbs1nvidc4qzzpl796ch35vh6gvlz1jrj6ma0fr5qf7y5d3",
+      "fileSize": 2081576,
+      "narHash": "sha256:1hbx9a4v91gwckawhm973zzai3fhycmidbpxyn6rlb762mrm5ym9",
+      "narSize": 10153408,
+      "references": [
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "hh698a2nnpqr47lh52n26wi8fiah3hid-gcc-13.3.0-lib",
+        "k3r7ixfmwrzsww883knj3zhxh9hg0ljz-gcc-14.2.0-lib",
+        "nq836fdgixc8jgjs3w0a2pbwg6bkag58-gcc-14.2.0-libgcc"
+      ],
+      "sig": "cache.nixos.org-1:3ndR8G9y6AZpdW6Ooh5I4XyQRVHPlliU9eoNOXQxZ+RLIEQ0M0crY1f/eckJ7RsF4xudXWw4HIisD36zGC+nBQ=="
+    },
+    "kg3qpx6z28js0ycsssgnp7awxcjyv1c6-attr-2.5.2": {
+      "storeName": "kg3qpx6z28js0ycsssgnp7awxcjyv1c6-attr-2.5.2",
+      "storePath": "/nix/store/kg3qpx6z28js0ycsssgnp7awxcjyv1c6-attr-2.5.2",
+      "url": "nar/0iyia9bb06ik3g2zl0ypgx2q96dapwxkgc63zpg4jyqmnjwmq9c6.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:0iyia9bb06ik3g2zl0ypgx2q96dapwxkgc63zpg4jyqmnjwmq9c6",
+      "fileSize": 16612,
+      "narHash": "sha256:1xgad90ccivncrgmzzkxfbv4rhp9hka22qpiyyg9z57b47j86b3l",
+      "narSize": 92760,
+      "references": [
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "kg3qpx6z28js0ycsssgnp7awxcjyv1c6-attr-2.5.2"
+      ],
+      "sig": "cache.nixos.org-1:mXdT/KeVdY/yreIk/CoGgG0D6szyNwIc/Wa0dd/1e5o3s+UPkTiqjCaKJduTkq1T7KPTOeRIUT76ZN2fWok+Cg=="
+    },
+    "lj2hg4z6xs8pjc97hyhlnn3b62mkv84a-lcms2-2.19.1": {
+      "storeName": "lj2hg4z6xs8pjc97hyhlnn3b62mkv84a-lcms2-2.19.1",
+      "storePath": "/nix/store/lj2hg4z6xs8pjc97hyhlnn3b62mkv84a-lcms2-2.19.1",
+      "url": "nar/1dp5d2y35pma1hwyfsfjpywwp3x3l5m5ggz6cgpnixpj825cx066.nar.zst",
+      "compression": "zstd",
+      "fileHash": "sha256:0a4kq4i014a7r555jbxa9mwk433czzdy46savbx311q121griwn4",
+      "fileSize": 176536,
+      "narHash": "sha256:1dp5d2y35pma1hwyfsfjpywwp3x3l5m5ggz6cgpnixpj825cx066",
+      "narSize": 531352,
+      "references": [
+        "ac5h8lk39s9f5i01hb2q977q236md5bh-glibc-2.44-94",
+        "lj2hg4z6xs8pjc97hyhlnn3b62mkv84a-lcms2-2.19.1"
+      ],
+      "sig": "cache.nixos.org-1:Qey/YnQhrGibu2JcSTwlLBlsquYcb6NYNWXi67NlYS+kydzhnwOQwbNOIsQcVqccR8UhseGZb7wOrlsGZOWEBg=="
+    },
+    "m6aynasfq5cmfblwisgk2b449pjxqrrm-gcc-wrapper-14.2.0": {
+      "storeName": "m6aynasfq5cmfblwisgk2b449pjxqrrm-gcc-wrapper-14.2.0",
+      "storePath": "/nix/store/m6aynasfq5cmfblwisgk2b449pjxqrrm-gcc-wrapper-14.2.0",
+      "url": "nar/10g9w5j9il024kv59ydkk4ksahhlvfix6ki96lsr9bhmk4cswwd1.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:10g9w5j9il024kv59ydkk4ksahhlvfix6ki96lsr9bhmk4cswwd1",
+      "fileSize": 10540,
+      "narHash": "sha256:0b9nxq9f56czsq55sj57bxwlad2g0bcn7pbjn3wgl9w5yfs9mz7g",
+      "narSize": 65384,
+      "references": [
+        "1nf397syxaalj04p5gimn0h6p0g4fxcq-gcc-14.2.0",
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "bw67x2q2qvhwkx8mgcpnnh5zpf709m1h-binutils-wrapper-2.43.1",
+        "dc9s2cqvwslmx5lsfidnn60v9af044zw-glibc-2.40-66-dev",
+        "f8bb29v1w8mhkkxc15xan6mxvbkcbg3s-coreutils-9.5",
+        "jwz66z1dv8mh0jy0bii3x805wyhi20yr-glibc-2.40-66-bin",
+        "k3r7ixfmwrzsww883knj3zhxh9hg0ljz-gcc-14.2.0-lib",
+        "m6aynasfq5cmfblwisgk2b449pjxqrrm-gcc-wrapper-14.2.0",
+        "mjhcjikhxps97mq5z54j4gjjfzgmsir5-bash-5.2p37",
+        "nnskpiqakc1kxpbrr9lbdcqj9jflk03m-gnugrep-3.11",
+        "pdffvncf4d6rjw0xd8s0hi5q70c13s54-expand-response-params"
+      ],
+      "sig": "cache.nixos.org-1:9Pvvhz7IA/CEX+QMTRa11/eb7P5IcA2Up9ZDXahW1IQpbBEDtTGNonhEVJVsIV3cuBzmBlzQwSRd4wdI1oG3Cg=="
+    },
+    "mczv91b9ysb0s6dx7vj5vc0133gfzpk3-linux-headers-6.10": {
+      "storeName": "mczv91b9ysb0s6dx7vj5vc0133gfzpk3-linux-headers-6.10",
+      "storePath": "/nix/store/mczv91b9ysb0s6dx7vj5vc0133gfzpk3-linux-headers-6.10",
+      "url": "nar/14sq5zlazcs8dm3d0aw2wan8yavn7c6r5zf79r40zcmb77f9nqq7.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:14sq5zlazcs8dm3d0aw2wan8yavn7c6r5zf79r40zcmb77f9nqq7",
+      "fileSize": 1332080,
+      "narHash": "sha256:0h8wbm783m6cwfdjyyc6yc4shcx3cdcpdf79n76p47zrw59bw5dd",
+      "narSize": 6809920,
+      "references": [],
+      "sig": "cache.nixos.org-1:5EAQ/0cRrK5/ScspekQBsNjsZeeOto+cDe0jbXhijj5Omkmr7El7FrbH4ADaTLrOim7pBu5ni+AwgQQtOrfTCA=="
+    },
+    "mjhcjikhxps97mq5z54j4gjjfzgmsir5-bash-5.2p37": {
+      "storeName": "mjhcjikhxps97mq5z54j4gjjfzgmsir5-bash-5.2p37",
+      "storePath": "/nix/store/mjhcjikhxps97mq5z54j4gjjfzgmsir5-bash-5.2p37",
+      "url": "nar/1qj4w0d0ypkj1x4413zm3rllxs1ja4al579b3pcxg9ha9g2hpc4l.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:1qj4w0d0ypkj1x4413zm3rllxs1ja4al579b3pcxg9ha9g2hpc4l",
+      "fileSize": 439152,
+      "narHash": "sha256:053x23b1k72wz35j0pz71j4dk6sx9wl8c8g1yn442yp4fdddn10v",
+      "narSize": 1633752,
+      "references": [
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "mjhcjikhxps97mq5z54j4gjjfzgmsir5-bash-5.2p37"
+      ],
+      "sig": "cache.nixos.org-1:IduIgQD+UtGr8w80JbNUQcVdjwtnc5SteoOVTIcmp5cfB8zhlBlOKgJzYDjguk7Gug0g26ULtJU41lwe9+P8Aw=="
+    },
+    "mkhhjfg2isjbfx87dz191bzpnwx1bbr9-gcc-13.3.0-libgcc": {
+      "storeName": "mkhhjfg2isjbfx87dz191bzpnwx1bbr9-gcc-13.3.0-libgcc",
+      "storePath": "/nix/store/mkhhjfg2isjbfx87dz191bzpnwx1bbr9-gcc-13.3.0-libgcc",
+      "url": "nar/15n25gbc310rdjkfbw2859xylll56r22kjm88wb9mqmv8953wnxb.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:15n25gbc310rdjkfbw2859xylll56r22kjm88wb9mqmv8953wnxb",
+      "fileSize": 59100,
+      "narHash": "sha256:0q4xwhs8xfbrbqxcgxc8kc5j3xqsjhap8fijj6fx2pa1j03kip39",
+      "narSize": 159624,
+      "references": [],
+      "sig": "cache.nixos.org-1:EQfRkXtHxzK0orVLy1Cxbdlz4YvOapqNXr5MYmHcyR3m0hoVhlIgcJaVOHalGqiZ3DYu39f+PEACsQl9eSQ3Ag=="
+    },
+    "n2w6jw5ziyy1xwlp038b1j03k1z6xqw1-libidn2-2.3.8": {
+      "storeName": "n2w6jw5ziyy1xwlp038b1j03k1z6xqw1-libidn2-2.3.8",
+      "storePath": "/nix/store/n2w6jw5ziyy1xwlp038b1j03k1z6xqw1-libidn2-2.3.8",
+      "url": "nar/10m3w4pvcdlhjpsdapg2sbs9wp5qx7lsy4rrcj1bsyh3g7n6sqy2.nar.zst",
+      "compression": "zstd",
+      "fileHash": "sha256:19j883gdxhpfjq15ghyj04s91xxp9vl5ajiiwafc3qv7w1mb76by",
+      "fileSize": 114277,
+      "narHash": "sha256:10m3w4pvcdlhjpsdapg2sbs9wp5qx7lsy4rrcj1bsyh3g7n6sqy2",
+      "narSize": 374928,
+      "references": [
+        "n2w6jw5ziyy1xwlp038b1j03k1z6xqw1-libidn2-2.3.8",
+        "z4r0xdbg84fnrl8m2cym0kr6ib9d6gyw-libunistring-1.4.2"
+      ],
+      "sig": "cache.nixos.org-1:yzxZEPXCoJJPc2uLpz4I9AiM/8hm2hj77lnVxSDzXDvX2ra/kX69IEi0AFaYI55rz0fw2v2sxdXZcalMz8zYBg=="
+    },
+    "nnskpiqakc1kxpbrr9lbdcqj9jflk03m-gnugrep-3.11": {
+      "storeName": "nnskpiqakc1kxpbrr9lbdcqj9jflk03m-gnugrep-3.11",
+      "storePath": "/nix/store/nnskpiqakc1kxpbrr9lbdcqj9jflk03m-gnugrep-3.11",
+      "url": "nar/0pv38lc1kd6hrag9mqhj6lp502361pyixnk207qx5fa9mjicqavn.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:0pv38lc1kd6hrag9mqhj6lp502361pyixnk207qx5fa9mjicqavn",
+      "fileSize": 191492,
+      "narHash": "sha256:1pwv457ghp2gpjlbpalc9p13x57cs5vk129n5v8byl6bwc7qy86p",
+      "narSize": 948856,
+      "references": [
+        "5fyihpawb075p85ya1xb5ss9s2w0jrbk-pcre2-10.44",
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "nnskpiqakc1kxpbrr9lbdcqj9jflk03m-gnugrep-3.11"
+      ],
+      "sig": "cache.nixos.org-1:DptbMfX2i5zwg2BgARVjmz0q6AUgQ7dacM7Z8VDpEaG/dG3PncNyydjqwA9YyTt2Di2gayAkoBYWRV4K1NXnAQ=="
+    },
+    "nq836fdgixc8jgjs3w0a2pbwg6bkag58-gcc-14.2.0-libgcc": {
+      "storeName": "nq836fdgixc8jgjs3w0a2pbwg6bkag58-gcc-14.2.0-libgcc",
+      "storePath": "/nix/store/nq836fdgixc8jgjs3w0a2pbwg6bkag58-gcc-14.2.0-libgcc",
+      "url": "nar/0r6js3mmj4i19r1nqdblwpl22md0yp3arnvcnm2g9bhll1fy71fd.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:0r6js3mmj4i19r1nqdblwpl22md0yp3arnvcnm2g9bhll1fy71fd",
+      "fileSize": 74148,
+      "narHash": "sha256:1lqaw7ifk52xqbg6cp9227qxyrp2rhs4hzbbl8krsk6lp9rf6vwv",
+      "narSize": 201848,
+      "references": [],
+      "sig": "cache.nixos.org-1:e0YBk+eYkRqJ//FPy77iuB00L6LTueAjVgiOHDAXOUMv4X++e1J/qNxjrx45SsiXyo6iBqBwXTK9mjaAmR4YCw=="
+    },
+    "pdffvncf4d6rjw0xd8s0hi5q70c13s54-expand-response-params": {
+      "storeName": "pdffvncf4d6rjw0xd8s0hi5q70c13s54-expand-response-params",
+      "storePath": "/nix/store/pdffvncf4d6rjw0xd8s0hi5q70c13s54-expand-response-params",
+      "url": "nar/1bm2bbvd1af1n47m6cis3pdj8r8s1f2agcql5k2g1111vgxxzjfn.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:1bm2bbvd1af1n47m6cis3pdj8r8s1f2agcql5k2g1111vgxxzjfn",
+      "fileSize": 3096,
+      "narHash": "sha256:07zq9sb3yizwsv17l210c40cb1z1w4w5bqk4hv0il5zm6ma48j29",
+      "narSize": 16768,
+      "references": [
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66"
+      ],
+      "sig": "cache.nixos.org-1:UxgcrcGB3Rjz9l0TJTNYAS0x2zjNH/1/EAf7l/1WnF+rU1Db/dq/qR+zcDOBd+xB5Vl7XcRnA5NIKIeULP/2AQ=="
+    },
+    "pfxh26gcfk9sk2vih27r0r85w4h5xdzy-gcc-16.2.0-libgcc": {
+      "storeName": "pfxh26gcfk9sk2vih27r0r85w4h5xdzy-gcc-16.2.0-libgcc",
+      "storePath": "/nix/store/pfxh26gcfk9sk2vih27r0r85w4h5xdzy-gcc-16.2.0-libgcc",
+      "url": "nar/1bi49grzcc7096aimmss91p0wgzh5ixdb92kmlzhhqhs4jjfm4pv.nar.zst",
+      "compression": "zstd",
+      "fileHash": "sha256:1c6pkad2kqycg3xnazkwj3lc7jg2j1kmdk3i070kkvkh77jafvpj",
+      "fileSize": 75616,
+      "narHash": "sha256:1bi49grzcc7096aimmss91p0wgzh5ixdb92kmlzhhqhs4jjfm4pv",
+      "narSize": 153960,
+      "references": [],
+      "sig": "cache.nixos.org-1:QYQglBjxNOHnsU4vFAyI7oTN3U/+Au1m+BynZFSKJJ2eQlK4xmf695M9K26Z4zCzpzMxrI3mn5N/Cow+OB39BA=="
+    },
+    "qv25kl9y3c6dql853ywz07c8izg0szzg-set-java-classpath-hook": {
+      "storeName": "qv25kl9y3c6dql853ywz07c8izg0szzg-set-java-classpath-hook",
+      "storePath": "/nix/store/qv25kl9y3c6dql853ywz07c8izg0szzg-set-java-classpath-hook",
+      "url": "nar/150qy2q5j8a4fcn6j54lhcbpml0zammb6wfy0wfac673490i8033.nar.zst",
+      "compression": "zstd",
+      "fileHash": "sha256:0v4b50nc4hgs061f8p25rw6x4xarqh77yl91sq0drpmfgjkwml4b",
+      "fileSize": 347,
+      "narHash": "sha256:150qy2q5j8a4fcn6j54lhcbpml0zammb6wfy0wfac673490i8033",
+      "narSize": 792,
+      "references": [],
+      "sig": "cache.nixos.org-1:DpyB2QW6HQGDigPgCtfK6QkubOL+E741PEWvPpbEi9oA2pMiEzFsRwLO2ms7u1/05/s5a23goJS5fdOqSKenDQ=="
+    },
+    "s6fgx9l9yriif46kdp23gyjxjsnh0sn6-openjdk-headless-27.0.1.1+4": {
+      "storeName": "s6fgx9l9yriif46kdp23gyjxjsnh0sn6-openjdk-headless-27.0.1.1+4",
+      "storePath": "/nix/store/s6fgx9l9yriif46kdp23gyjxjsnh0sn6-openjdk-headless-27.0.1.1+4",
+      "url": "nar/18ga3gx0fakab81mrmcgkbxpx931xi29kbamf0xw171g6n5jbid4.nar.zst",
+      "compression": "zstd",
+      "fileHash": "sha256:10h208lvd065lx1wa7hhvk9xghm3mnm68sadyzzgsly0hjkixza1",
+      "fileSize": 484640707,
+      "narHash": "sha256:18ga3gx0fakab81mrmcgkbxpx931xi29kbamf0xw171g6n5jbid4",
+      "narSize": 693726088,
+      "references": [
+        "1lylilhkifh82mfqgpyk1pfyydfx3pc3-libjpeg-turbo-3.2.1",
+        "91ml0bpfiz3240sq6vdqxjg6zx1bhvx6-zlib-1.4",
+        "ac5h8lk39s9f5i01hb2q977q236md5bh-glibc-2.44-94",
+        "czg97vr7ij1mxnvjp36iqgs0v676khmg-gcc-16.2.0-lib",
+        "lj2hg4z6xs8pjc97hyhlnn3b62mkv84a-lcms2-2.19.1",
+        "pfxh26gcfk9sk2vih27r0r85w4h5xdzy-gcc-16.2.0-libgcc",
+        "qv25kl9y3c6dql853ywz07c8izg0szzg-set-java-classpath-hook",
+        "s6fgx9l9yriif46kdp23gyjxjsnh0sn6-openjdk-headless-27.0.1.1+4"
+      ],
+      "sig": "cache.nixos.org-1:UW8Mai9P4OQjMlXbisbGKZ6BQMzdgDrHDqQVWElpgzbbJXBjKiIO970prsZGOa1jgeEuJ1UxUCwPyZPbKTQgCg=="
+    },
+    "sqib6gfcgyxhv6cqwgb57prila41c575-libmpc-1.3.1": {
+      "storeName": "sqib6gfcgyxhv6cqwgb57prila41c575-libmpc-1.3.1",
+      "storePath": "/nix/store/sqib6gfcgyxhv6cqwgb57prila41c575-libmpc-1.3.1",
+      "url": "nar/1p8zklk5h5nlqpqn0qg3za6v6z6wx2wdr1955sgvm25cz6rd963c.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:1p8zklk5h5nlqpqn0qg3za6v6z6wx2wdr1955sgvm25cz6rd963c",
+      "fileSize": 81504,
+      "narHash": "sha256:1l1m68jc0480brdby2pzvm04h38s05fm09pf2zgzrgms74lkrdyn",
+      "narSize": 284080,
+      "references": [
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "sqib6gfcgyxhv6cqwgb57prila41c575-libmpc-1.3.1",
+        "sxh73xj9wphjldm8axwm2s0hijylp6wx-mpfr-4.2.1",
+        "zpwp6k2kldm84ql88sj1q0i8iyivi7ms-gmp-with-cxx-6.3.0"
+      ],
+      "sig": "cache.nixos.org-1:ETC/cdaDe44eYnHOguxibMDr39K16jvc3Oe2sv4zx9SKwNA3Xw7BLH3ls0OatH0BuTtG9X4+eNupELbScL79Ag=="
+    },
+    "sxh73xj9wphjldm8axwm2s0hijylp6wx-mpfr-4.2.1": {
+      "storeName": "sxh73xj9wphjldm8axwm2s0hijylp6wx-mpfr-4.2.1",
+      "storePath": "/nix/store/sxh73xj9wphjldm8axwm2s0hijylp6wx-mpfr-4.2.1",
+      "url": "nar/0m79caqsfk5iddka7h99xvici4pv86jjl3c4lqwxb5dif5gjvzkk.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:0m79caqsfk5iddka7h99xvici4pv86jjl3c4lqwxb5dif5gjvzkk",
+      "fileSize": 297900,
+      "narHash": "sha256:1p6inpd5xljysrm03k7kbrq51vh3k0snr9alh3s42xw9agib497v",
+      "narSize": 794328,
+      "references": [
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "sxh73xj9wphjldm8axwm2s0hijylp6wx-mpfr-4.2.1",
+        "zpwp6k2kldm84ql88sj1q0i8iyivi7ms-gmp-with-cxx-6.3.0"
+      ],
+      "sig": "cache.nixos.org-1:ULYHLpyp5zCH8D8Qmu8s3vRXOkWD72mU/7JaCt1UAFJZploCjGCCIY7NoPp9xzyyB+flWkaHruy6V5e3F+/xDA=="
+    },
+    "y4d9iir0yqmrcswaqfi368d8m1rkv14s-xgcc-13.3.0-libgcc": {
+      "storeName": "y4d9iir0yqmrcswaqfi368d8m1rkv14s-xgcc-13.3.0-libgcc",
+      "storePath": "/nix/store/y4d9iir0yqmrcswaqfi368d8m1rkv14s-xgcc-13.3.0-libgcc",
+      "url": "nar/08242al70hn299yh1vk6il2cyahh6p86qvm72rmqz1z07q36vsk2.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:08242al70hn299yh1vk6il2cyahh6p86qvm72rmqz1z07q36vsk2",
+      "fileSize": 59120,
+      "narHash": "sha256:0b5w3ndi129126vdsq9924fbfgnmxd7597jihf95qaqlnv7cr9hb",
+      "narSize": 159624,
+      "references": [],
+      "sig": "cache.nixos.org-1:GAvuNEPseRHFTMLAlx9wIhbZcZVkkfJhFPtdzNiuGkfRHYI9lFP5n8ATtP40ZRahVDRvvNIDCBXnv2EeI0cwDw=="
+    },
+    "yswhm937rg2p3dm0xxbixkra8wb46fli-zlib-1.3.1-dev": {
+      "storeName": "yswhm937rg2p3dm0xxbixkra8wb46fli-zlib-1.3.1-dev",
+      "storePath": "/nix/store/yswhm937rg2p3dm0xxbixkra8wb46fli-zlib-1.3.1-dev",
+      "url": "nar/12gpr2pmsipn8c1bqai4qp6cpknp0lczr8nw5sp0zj3w4rx1yn3x.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:12gpr2pmsipn8c1bqai4qp6cpknp0lczr8nw5sp0zj3w4rx1yn3x",
+      "fileSize": 27376,
+      "narHash": "sha256:141ac7yp6c861ih1cfac14r7496yjyfzaamgb4zjfjj7rma6n7cg",
+      "narSize": 115240,
+      "references": [
+        "b6mjyiadysqlh7nps52faznnqmp32604-zlib-1.3.1",
+        "yswhm937rg2p3dm0xxbixkra8wb46fli-zlib-1.3.1-dev"
+      ],
+      "sig": "cache.nixos.org-1:FuW6EkyqgxJuEBbWSVngu8wNkLJsKUmNbXCLLt1kgApY7AsGHOaQfsSBscDo9t3wqThhP/nbFF4mfx7kWhHTCQ=="
+    },
+    "z4r0xdbg84fnrl8m2cym0kr6ib9d6gyw-libunistring-1.4.2": {
+      "storeName": "z4r0xdbg84fnrl8m2cym0kr6ib9d6gyw-libunistring-1.4.2",
+      "storePath": "/nix/store/z4r0xdbg84fnrl8m2cym0kr6ib9d6gyw-libunistring-1.4.2",
+      "url": "nar/165lgqxs6acx3n1n93mqbhw5acim0s5h440l0wnshvxn9iivnxdx.nar.zst",
+      "compression": "zstd",
+      "fileHash": "sha256:1gdc02qkmsqvws362m9rq20k1zl9acnzlqsyl3hbdi9621zwmdh3",
+      "fileSize": 604905,
+      "narHash": "sha256:165lgqxs6acx3n1n93mqbhw5acim0s5h440l0wnshvxn9iivnxdx",
+      "narSize": 2128288,
+      "references": [
+        "z4r0xdbg84fnrl8m2cym0kr6ib9d6gyw-libunistring-1.4.2"
+      ],
+      "sig": "cache.nixos.org-1:2W/seUINCOkAHuOAUoDzJpGdGilKYHPn/zYYW++boeqgapiJxT51HZQriBWwsTjpEk+9Zcz89ZATkvdpMLx0DQ=="
+    },
+    "zpwp6k2kldm84ql88sj1q0i8iyivi7ms-gmp-with-cxx-6.3.0": {
+      "storeName": "zpwp6k2kldm84ql88sj1q0i8iyivi7ms-gmp-with-cxx-6.3.0",
+      "storePath": "/nix/store/zpwp6k2kldm84ql88sj1q0i8iyivi7ms-gmp-with-cxx-6.3.0",
+      "url": "nar/1c9q03wj7y3mvwhm5swgpna66drwl44axhi0dbhh6yq8l5fci88r.nar.xz",
+      "compression": "xz",
+      "fileHash": "sha256:1c9q03wj7y3mvwhm5swgpna66drwl44axhi0dbhh6yq8l5fci88r",
+      "fileSize": 277756,
+      "narHash": "sha256:0l2gq6646hn66s677w9w7d4w0r0r1xnw8ni8xpnw9yk39i1pm0zz",
+      "narSize": 767024,
+      "references": [
+        "5m9amsvvh2z8sl7jrnc87hzy21glw6k1-glibc-2.40-66",
+        "hh698a2nnpqr47lh52n26wi8fiah3hid-gcc-13.3.0-lib",
+        "zpwp6k2kldm84ql88sj1q0i8iyivi7ms-gmp-with-cxx-6.3.0"
+      ],
+      "sig": "cache.nixos.org-1:diHE+Z/K5RNao0/ND22a6asf0XpdENE2EtGorSIP8boLAvCnrda3oacneiYJ++Sl1nzWEs2I6Z+Ocmglnqr3BA=="
+    },
+    "zv6j4bwpp57kg490f9vawvyyws6b12i2-publicsuffix-list-static-0-unstable-2026-12-01": {
+      "storeName": "zv6j4bwpp57kg490f9vawvyyws6b12i2-publicsuffix-list-static-0-unstable-2026-12-01",
+      "storePath": "/nix/store/zv6j4bwpp57kg490f9vawvyyws6b12i2-publicsuffix-list-static-0-unstable-2026-12-01",
+      "url": "nar/0s2chynvsh7r8z632j9pssdf6iq2093b9i8nncdqk2zj39i9ki80.nar.zst",
+      "compression": "zstd",
+      "fileHash": "sha256:04whhljpiymwp1029n7hj1hgd3i4jzrnjwbhy67a5ykcl7hjdpb4",
+      "fileSize": 84287,
+      "narHash": "sha256:0s2chynvsh7r8z632j9pssdf6iq2093b9i8nncdqk2zj39i9ki80",
+      "narSize": 352416,
+      "references": [],
+      "sig": "cache.nixos.org-1:deRlpLm1+c/VwQgd0N10R93McqHhBjNkeOjUyzqKxtcHZ/fjKOsxAhdvXD6hD453Ny0riLsAWFnLr9puNSDHBA=="
+    }
+  }
+}

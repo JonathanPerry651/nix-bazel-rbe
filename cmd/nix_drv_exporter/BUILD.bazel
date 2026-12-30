@@ -1,0 +1,19 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "nix_drv_exporter_lib",
+    srcs = ["main.go"],
+    importpath = "github.com/example/nix-bazel-rbe/cmd/nix_drv_exporter",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//pkg/nixcache",
+        "//pkg/nixdrv",
+    ],
+)
+
+go_binary(
+    name = "nix_drv_exporter",
+    embed = [":nix_drv_exporter_lib"],
+    pure = "on",
+    visibility = ["//visibility:public"],
+)

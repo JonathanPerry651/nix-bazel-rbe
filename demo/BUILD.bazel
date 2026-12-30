@@ -1,0 +1,136 @@
+load("@rules_cc//cc:defs.bzl", "cc_test")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+load("//bazel/nix:rules.bzl", "bazel_to_nix_store", "nix_binary", "nix_cc_library", "nix_derivation")
+
+package(default_visibility = ["//visibility:public"])
+
+# 1. Bazel -> Nix: generate a C header in a native Bazel action and pack it into a Nix .nar store path.
+#    store_path is computed deterministically via SHA-256 + Nix base32 from inputs and deps.
+genrule(
+    name = "build_stamp_header",
+    outs = ["bazel_stamp.h"],
+    cmd = """echo '#define BAZEL_STAMP_MESSAGE "bazel->nix->bb-rbe-ok"' > $@""",
+)
+
+bazel_to_nix_store(
+    name = "build_stamp_nix",
+    srcs = [":build_stamp_header"],
+    dest_prefix = "include",
+    store_name = "bazel-build-stamp",
+)
+
+# 2. Source Nix derivation built on Buildbarn RBE using cache.nixos.org gcc-wrapper-14.2.0,
+#    cache.nixos.org zlib-1.3.1-dev (whose libz.so is a cross-derivation symlink to zlib-1.3.1),
+#    and the Bazel -> Nix build_stamp_nix header store path.
+#    All store paths are substituted via $(nix_store_path <label>) so upstream ticks propagate automatically.
+nix_derivation(
+    name = "libnixgreeting_drv",
+    builder_args = [
+        "-ec",
+        """
+        mkdir -p "$out/include" "$out/lib"
+        cp "$HEADER_SRC" "$out/include/nixgreeting.h"
+        $(nix_store_path @nix_nixpkgs//:gcc_wrapper)/bin/gcc \
+            -shared -fPIC -O2 \
+            -I$(nix_store_path :build_stamp_nix)/include \
+            -I$(nix_store_path @nix_nixpkgs//:zlib_dev_drv)/include \
+            -I"$out/include" \
+            -L$(nix_store_path @nix_nixpkgs//:zlib_out_drv)/lib \
+            -Wl,-rpath,$(nix_store_path @nix_nixpkgs//:zlib_out_drv)/lib \
+            -Wl,-soname,libnixgreeting.so \
+            "$SOURCE_SRC" -lz -o "$out/lib/libnixgreeting.so"
+        """,
+    ],
+    env = {
+        "PATH": "$(nix_store_path @nix_nixpkgs//:coreutils)/bin:$(nix_store_path @nix_nixpkgs//:bash)/bin",
+    },
+    input_drvs = [
+        ":build_stamp_nix",
+        "@nix_nixpkgs//:bash",
+        "@nix_nixpkgs//:coreutils",
+        "@nix_nixpkgs//:gcc_wrapper",
+        "@nix_nixpkgs//:zlib_dev_drv",
+        "@nix_nixpkgs//:zlib_out_drv",
+    ],
+    input_srcs = [
+        "nixgreeting.c",
+        "nixgreeting.h",
+    ],
+    src_env_files = {
+        "HEADER_SRC": "demo/nixgreeting.h",
+        "SOURCE_SRC": "demo/nixgreeting.c",
+    },
+    store_name = "libnixgreeting-1.0",
+)
+
+# 3. Cross-derivation symlinkJoin-style derivation: 100% dangling cross-target symlinks
+#    from Bazel's perspective, proving .nar transport + bb_runner hydration handles them cleanly.
+nix_derivation(
+    name = "nixgreeting_env_drv",
+    builder_args = [
+        "-ec",
+        """
+        mkdir -p "$out/lib"
+        ln -s $(nix_store_path :libnixgreeting_drv)/include "$out/include"
+        ln -s $(nix_store_path @nix_nixpkgs//:zlib_dev_drv)/include "$out/zlib-include"
+        ln -s $(nix_store_path @nix_nixpkgs//:zlib_out_drv)/lib/libz.so "$out/lib/libz.so"
+        ln -s $(nix_store_path :libnixgreeting_drv)/lib/libnixgreeting.so "$out/lib/libnixgreeting.so"
+        """,
+    ],
+    env = {
+        "PATH": "$(nix_store_path @nix_nixpkgs//:coreutils)/bin:$(nix_store_path @nix_nixpkgs//:bash)/bin",
+    },
+    input_drvs = [
+        ":libnixgreeting_drv",
+        "@nix_nixpkgs//:bash",
+        "@nix_nixpkgs//:coreutils",
+        "@nix_nixpkgs//:zlib_dev_drv",
+        "@nix_nixpkgs//:zlib_out_drv",
+    ],
+    store_name = "nixgreeting-env-1.0",
+)
+
+# 4. Generic non-CcInfo interop: expose Nix coreutils `uname` via nix_binary and test it on RBE.
+nix_binary(
+    name = "nix_uname",
+    bin_path = "bin/uname",
+    drv = "@nix_nixpkgs//:coreutils",
+)
+
+sh_test(
+    name = "nix_binary_interop_test",
+    srcs = ["nix_binary_interop_test.sh"],
+    data = [
+        ":nix_uname",
+        ":nixgreeting_env_drv",
+    ],
+    env = {
+        "NIXGREETING_ENV": "$(NIX_STORE_PATH_NIXGREETING_ENV_DRV)",
+        "ZLIB_OUT": "$(NIX_STORE_PATH_ZLIB_OUT_DRV)",
+    },
+    toolchains = [
+        ":nixgreeting_env_drv",
+        "@nix_nixpkgs//:zlib_out_drv",
+    ],
+)
+
+# 5. Nix -> Bazel: expose the RBE-built libnixgreeting derivation as a native CcInfo target
+#    pointing through the symlinkJoin nixgreeting_env_drv (double hop cross-derivation symlinks!).
+nix_cc_library(
+    name = "nixgreeting_cc",
+    dev_drv = ":nixgreeting_env_drv",
+    drv = ":nixgreeting_env_drv",
+    link_libs = ["nixgreeting"],
+    deps = ["@nix_nixpkgs//:zlib"],
+)
+
+# Standard rules_cc cc_test compiled, linked, and executed remotely on Buildbarn RBE
+# using the Nix gcc-14.2.0 toolchain and Nix glibc/zlib/libnixgreeting.
+cc_test(
+    name = "rbe_nix_app_test",
+    srcs = ["rbe_nix_app_test.cc"],
+    deps = [
+        ":nixgreeting_cc",
+        "@nix_nixpkgs//:zlib",
+    ],
+)

@@ -1,0 +1,5 @@
+# Bazel convenience symlinks & outputs
+/bazel-*
+*.log
+*.tmp
+.DS_Store

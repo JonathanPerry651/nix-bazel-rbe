@@ -1,0 +1,14 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "nixnar",
+    srcs = ["nar.go"],
+    importpath = "github.com/example/nix-bazel-rbe/pkg/nixnar",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "nixnar_test",
+    srcs = ["nar_test.go"],
+    embed = [":nixnar"],
+)

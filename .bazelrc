@@ -1,0 +1,7 @@
+common --enable_platform_specific_config
+common --allow_unresolved_symlinks
+common --@protobuf//bazel/toolchains:prefer_prebuilt_protoc
+common --protocopt=--fatal_warnings
+
+# Required to make protobuf compile on Windows if invoked there
+common:windows --host_cxxopt=/std:c++17 --define=protobuf_allow_msvc=true

@@ -1,0 +1,28 @@
+exports_files([
+    "hash.bzl",
+    "providers.bzl",
+    "rules.bzl",
+    "java.bzl",
+    "extensions.bzl",
+])
+
+constraint_setting(
+    name = "nix_libc",
+    visibility = ["//visibility:public"],
+)
+
+constraint_value(
+    name = "glibc_2_40_nix",
+    constraint_setting = ":nix_libc",
+    visibility = ["//visibility:public"],
+)
+
+platform(
+    name = "linux_x86_64_nix",
+    constraint_values = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+        ":glibc_2_40_nix",
+    ],
+    visibility = ["//visibility:public"],
+)

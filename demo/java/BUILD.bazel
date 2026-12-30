@@ -1,0 +1,106 @@
+load("@rules_java//java:java_binary.bzl", "java_binary")
+load("@rules_java//java:java_library.bzl", "java_library")
+load("@rules_java//java:java_plugin.bzl", "java_plugin")
+load("@rules_java//java:java_test.bzl", "java_test")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+load("//bazel/nix:java.bzl", "bazel_java_binary_to_nix")
+load("//bazel/nix:rules.bzl", "nix_expr")
+
+package(default_visibility = ["//visibility:public"])
+
+# 1. Annotation + java_plugin compiled and executed on Nixpkgs OpenJDK 27.
+java_library(
+    name = "stamp_annotations",
+    srcs = ["BuildStamp.java"],
+)
+
+java_plugin(
+    name = "stamp_plugin",
+    srcs = ["BuildStampProcessor.java"],
+    processor_class = "demo.BuildStampProcessor",
+    deps = [":stamp_annotations"],
+)
+
+# 2. First Bazel java_binary (uses stamp_plugin to generate demo.GeneratedStampMetadata).
+java_binary(
+    name = "codegen_tool",
+    srcs = ["CodegenTool.java"],
+    main_class = "demo.CodegenTool",
+    plugins = [":stamp_plugin"],
+    deps = [":stamp_annotations"],
+)
+
+# 3. Bazel -> Nix: package codegen_tool deploy jar into a /nix/store executable.
+#    store_path is computed deterministically via SHA-256 + Nix base32.
+bazel_java_binary_to_nix(
+    name = "codegen_tool_nix",
+    bin_name = "codegen-tool",
+    deploy_jar = ":codegen_tool_deploy.jar",
+    store_name = "codegen-tool",
+)
+
+# 4. Real .nix expression executed on Buildbarn RBE that runs ${codegenTool}/bin/codegen-tool
+#    and extracts $out/resources/demo/nix_realized.txt back to Bazel.
+nix_expr(
+    name = "nix_executed_codegen",
+    drvs = {
+        ":codegen_tool_nix": "codegenTool",
+        "@nix_nixpkgs//:bash": "bash",
+        "@nix_nixpkgs//:coreutils": "coreutils",
+        "@nix_nixpkgs//:jdk27": "jdk",
+    },
+    expr = "run_codegen.nix",
+    outs = ["resources/demo/nix_realized.txt"],
+    store_name = "java-nix-realized-resource",
+)
+
+# 5. Nix -> Bazel java_library packaging the Nix-realized file into classpath resources.
+java_library(
+    name = "packaged_result_lib",
+    srcs = ["PackagedResult.java"],
+    resource_strip_prefix = "demo/java/nix_executed_codegen_outs/resources",
+    resources = [":nix_executed_codegen"],
+)
+
+# 6. Final Bazel java_binary reading the packaged resource and printing it to stdout.
+java_binary(
+    name = "print_packaged_result",
+    srcs = ["PrintPackagedResult.java"],
+    main_class = "demo.PrintPackagedResult",
+    deps = [":packaged_result_lib"],
+)
+
+# 7. E2E java_test verifying JDK 27 + annotation processor + Nix derivation provenance.
+java_test(
+    name = "java_nix_interop_test",
+    srcs = ["JavaNixInteropTest.java"],
+    env = {
+        "EXPECTED_NIX_JDK": "$(NIX_STORE_PATH_JDK27)",
+        "EXPECTED_NIX_OUT": "$(NIX_STORE_PATH_NIX_EXECUTED_CODEGEN)",
+    },
+    main_class = "demo.JavaNixInteropTest",
+    toolchains = [
+        ":nix_executed_codegen",
+        "@nix_nixpkgs//:jdk27",
+    ],
+    use_testrunner = False,
+    deps = [
+        ":packaged_result_lib",
+        ":print_packaged_result",
+    ],
+)
+
+# 8. Execute the final java_binary launcher directly on Buildbarn RBE and assert stdout.
+sh_test(
+    name = "run_final_binary_test",
+    srcs = ["run_final_binary_test.sh"],
+    data = [":print_packaged_result"],
+    env = {
+        "EXPECTED_NIX_JDK": "$(NIX_STORE_PATH_JDK27)",
+        "EXPECTED_NIX_OUT": "$(NIX_STORE_PATH_NIX_EXECUTED_CODEGEN)",
+    },
+    toolchains = [
+        ":nix_executed_codegen",
+        "@nix_nixpkgs//:jdk27",
+    ],
+)

@@ -1,0 +1,14 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "nixdrv",
+    srcs = ["drv.go"],
+    importpath = "github.com/example/nix-bazel-rbe/pkg/nixdrv",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "nixdrv_test",
+    srcs = ["drv_test.go"],
+    embed = [":nixdrv"],
+)

@@ -1,0 +1,16 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "nix_packer_lib",
+    srcs = ["main.go"],
+    importpath = "github.com/example/nix-bazel-rbe/cmd/nix_packer",
+    visibility = ["//visibility:private"],
+    deps = ["//pkg/nixnar"],
+)
+
+go_binary(
+    name = "nix_packer",
+    embed = [":nix_packer_lib"],
+    pure = "on",
+    visibility = ["//visibility:public"],
+)

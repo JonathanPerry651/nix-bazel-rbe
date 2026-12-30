@@ -1,0 +1,153 @@
+diff --git a/src/libexpr/primops.cc b/src/libexpr/primops.cc
+index 000000000..111111111 100644
+--- a/src/libexpr/primops.cc
++++ b/src/libexpr/primops.cc
+@@ -1,5 +1,42 @@
++/*
++ * Reference patch against upstream Nix (src/libexpr/primops.cc) adding:
++ *   builtins.bazelTarget "//services/api:server"
++ *
++ * Returns a Nix CA-placeholder store path (/nix/store/<hash>-bazel-<slug>)
++ * with a Bazel label dependency edge recorded in the active eval state so
++ * `nix derivation export-bazel` emits it in the JSON graph for Bazel to wire
++ * via `bazel_to_nix_store`.
++ */
+ #include "primops.hh"
+ 
++static void prim_bazelTarget(EvalState & state, const PosIdx pos, Value * * args, Value & v)
++{
++    auto label = state.forceStringNoCtx(*args[0], pos, "while evaluating the argument passed to builtins.bazelTarget");
++    if (label.empty() || (label[0] != '/' && label[0] != '@'))
++        state.error<EvalError>("builtins.bazelTarget expects a Bazel label starting with // or @, got '%s'", label).atPos(pos).debugThrow();
++
++    // Derive deterministic placeholder hash from the canonical Bazel label.
++    auto h = hashString(HashAlgorithm::SHA256, "bazel-target:" + std::string(label));
++    std::string slug;
++    for (char c : label)
++        slug.push_back(std::isalnum(static_cast<unsigned char>(c)) ? c : '-');
++    auto storePath = state.store->printStorePath(
++        state.store->parseStorePath(state.store->storeDir + "/" + h.to_string(HashFormat::Nix32, false).substr(0, 32) + "-bazel-" + slug));
++
++    // Record label -> placeholder mapping for `nix derivation export-bazel`.
++    state.bazelTargetEdges[storePath] = std::string(label);
++
++    NixStringContext ctx;
++    ctx.insert(NixStringContextElem::Opaque { .path = state.store->parseStorePath(storePath) });
++    v.mkString(storePath, ctx);
++}
++
++static RegisterPrimOp primop_bazelTarget({
++    .name = "__bazelTarget",
++    .args = {"label"},
++    .doc = "Return a Nix store placeholder path backed by a Bazel target built on RBE.",
++    .fun = prim_bazelTarget,
++});
+diff --git a/src/nix/derivation-export-bazel.cc b/src/nix/derivation-export-bazel.cc
+new file mode 100644
+index 000000000..222222222
+--- /dev/null
++++ b/src/nix/derivation-export-bazel.cc
+@@ -0,0 +1,98 @@
++/*
++ * Reference patch against upstream Nix (src/nix/derivation-export-bazel.cc)
++ * implementing:
++ *   nix derivation export-bazel [--substituter https://cache.nixos.org] <installable...>
++ *
++ * Evaluates Nix expressions in eval-only mode (allow-import-from-derivation=false),
++ * walks the transitive derivation graph without realizing any builds on the host,
++ * queries binary-cache .narinfo endpoints asynchronously, and emits a JSON graph
++ * matching nix/nix.lock.json + Bazel target edges for //bazel/nix:extensions.bzl.
++ */
++#include "command.hh"
++#include "common-args.hh"
++#include "derivations.hh"
++#include "eval-inline.hh"
++#include "store-api.hh"
++#include "nar-info.hh"
++
++#include <nlohmann/json.hpp>
++#include <queue>
++#include <set>
++
++using namespace nix;
++using json = nlohmann::json;
++
++struct CmdDerivationExportBazel : InstallablesCommand, MixJSON
++{
++    std::string cacheUrl = "https://cache.nixos.org";
++
++    CmdDerivationExportBazel()
++    {
++        addFlag({
++            .longName = "cache-url",
++            .description = "Binary cache URL to probe for .narinfo substitutability.",
++            .labels = {"url"},
++            .handler = {&cacheUrl},
++        });
++    }
++
++    std::string description() override
++    {
++        return "export transitive derivation DAG and binary-cache metadata for Bazel RBE";
++    }
++
++    void run(ref<Store> store) override
++    {
++        auto state = getEvalState();
++        auto subs = getDefaultSubstituters();
++        json out = {
++            {"cacheUrl", cacheUrl},
++            {"roots", json::array()},
++            {"packages", json::object()},
++            {"derivations", json::object()},
++            {"bazelTargets", json::object()},
++        };
++
++        for (auto & [placeholder, label] : state->bazelTargetEdges)
++            out["bazelTargets"][placeholder] = label;
++
++        std::queue<StorePath> q;
++        std::set<StorePath> seen;
++        for (auto & i : installables) {
++            for (auto & bo : i->toBuiltPaths(store, Realise::Nothing, OperateOn::Output)) {
++                if (auto drv = std::get_if<BuiltPath::Built>(&bo)) {
++                    auto drvPath = drv->drvPath->getBaseStorePath();
++                    out["roots"].push_back(store->printStorePath(drvPath));
++                    q.push(drvPath);
++                }
++            }
++        }
++
++        while (!q.empty()) {
++            auto drvPath = q.front();
++            q.pop();
++            if (!seen.insert(drvPath).second) continue;
++            auto d = store->readDerivation(drvPath);
++            json dj = d.toJSON(*store);
++            auto fullDrv = store->printStorePath(drvPath);
++            out["derivations"][fullDrv] = dj;
++
++            for (auto & [outName, outPath] : d.outputsAndOptPaths(*store)) {
++                if (!outPath.second) continue;
++                // Check substitutability without downloading NAR bytes.
++                for (auto & sub : subs) {
++                    if (auto info = sub->queryPathInfoUncached(*outPath.second)) {
++                        out["packages"][std::string(outPath.second->to_string())] = {
++                            {"storePath", store->printStorePath(*outPath.second)},
++                            {"narHash", info->narHash.to_string(HashFormat::Nix32, true)},
++                            {"narSize", info->narSize},
++                            {"references", info->references},
++                            {"sigs", info->sigs},
++                        };
++                        break;
++                    }
++                }
++            }
++            for (auto & [inDrv, _] : d.inputDrvs.map)
++                q.push(inDrv);
++        }
++        logger->cout("%s", out.dump(2));
++    }
++};
++
++static auto rCmdDerivationExportBazel = registerCommand2<CmdDerivationExportBazel>({"derivation", "export-bazel"});
