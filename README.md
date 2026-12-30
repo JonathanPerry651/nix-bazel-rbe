@@ -229,3 +229,37 @@ See [gke/bb-worker-deployment.yaml](gke/bb-worker-deployment.yaml) and [gke/secc
 - **Substitution resilience**: Add HTTP/1.1 fallback + retry/backoff and single-flight deduplication in `cmd/nix_substituter` for very large `.nar.zst` downloads (e.g., OpenJDK ~484 MB compressed).
 - **Multi-output derivations**: Extend `NixStoreInfo.outputs` and `BAZEL_NIX_DRV_OUTPUTS` to support arbitrary named outputs (`out`, `dev`, `lib`, `doc`) from a single `nix_derivation` or `nix_expr`.
 - **Persistent RBE substitution queue**: Tag `requires-network` actions onto a dedicated Buildbarn worker pool with egress access so general build workers can run fully air-gapped.
+
+---
+
+## Addendum: Overriding Upstream Derivations & Transitive Rebuilds
+
+Yes — this architecture cleanly supports patching a root upstream package inside the framework so that every transitive consumer picks up the patch and automatically cache-misses on `cache.nixos.org`.
+
+### What Works Today vs. Where the Prototype Stops
+
+- **Downstream Bazel & custom Nix targets (`nix_derivation`, `nix_expr`, `cc_*`, `java_*`):** Already pick up overrides automatically. Because `$(nix_store_path ...)` and [bazel/nix/hash.bzl](bazel/nix/hash.bzl) hash every dependency's `NixStoreInfo.store_path`, replacing a target immediately propagates new store paths through everything built by Bazel or `nix_derivation` / `nix_expr`.
+- **Pre-built upstream `cache.nixos.org` packages (`nix_substitute`):** Do **not** rebuild automatically yet. Today [nix/nix.lock.json](nix/nix.lock.json) locks only pre-built binary outputs (`.narinfo`), not the underlying `.drv` build recipes. A pre-built `gcc-14.2.0` binary from `cache.nixos.org` already has the upstream `/nix/store/<old-hash>-zlib-1.3.1` baked into its ELF `RPATH`, so swapping `zlib` in Bazel alone will not recompile `gcc`.
+
+### How Full Transitive Overrides Work in This Framework
+
+Because `bb_runner` already realizes arbitrary derivations on Buildbarn RBE and transports outputs as `__nix_store__/*.nar`, **zero changes are needed to Buildbarn's core design or Bazel**. Closing the loop only requires feeding Nix's `.drv` graph into [bazel/nix/extensions.bzl](bazel/nix/extensions.bzl):
+
+1. **Declare the patch as a Nix overlay (or pass a Bazel target in):**
+   - For a Nix-side patch: use a standard `nixpkgs` overlay (`final: prev: { zlib = prev.zlib.overrideAttrs (old: { patches = old.patches ++ [ ./fix.patch ]; }); }`).
+   - For a Bazel-built replacement: pack it with `bazel_to_nix_store` and pass its computed `/nix/store/<hash>-...` path into the overlay (or via `builtins.bazelTarget` in [patches/nix/0001-derivation-export-bazel.patch](patches/nix/0001-derivation-export-bazel.patch)).
+2. **Export the evaluated `.drv` DAG (not just `.narinfo`s):**
+   - Real `nix-instantiate` (or `nix derivation export-bazel`) evaluates the overlay and produces the full transitive `.drv` graph.
+   - Packages **outside** the reverse-dependency cone of the patched root keep their exact upstream store path → **cache-hit** on `cache.nixos.org`.
+   - Packages **inside** the reverse-dependency cone get new input-addressed store path hashes → **cache-miss** on `cache.nixos.org`.
+3. **Emit `nix_substitute` vs. `nix_derivation` per `.drv` node in `@nix_nixpkgs`:**
+   - During lock/export (or inside a unified `nix_realize` rule), check `https://cache.nixos.org/<hash>.narinfo`:
+     - **Hit:** emit `nix_substitute` (downloads verified `.nar` directly into Buildbarn CAS).
+     - **Miss:** emit `nix_derivation` using the exact `builder`, `args`, `env`, `inputDrvs`, and `inputSrcs` from the ATerm `.drv` (already parsed by [pkg/nixdrv/drv.go](pkg/nixdrv/drv.go)).
+   - Buildbarn RBE compiles the entire affected transitive cone in parallel, caches every intermediate `.nar` in `bb_storage` CAS, and feeds the patched outputs transparently into Bazel targets.
+
+### Practical Caveats
+
+- **Blast radius:** Overriding a mid-graph package (e.g. `zlib`, `openssl`, `libpng`) only rebuilds its reverse-dependency cone on RBE. Overriding a deep `stdenv` root (e.g. `glibc` or `bash`) triggers a mass rebuild of hundreds of derivations — Buildbarn RBE parallelizes this well, and for ABI-compatible hotfixes Nix's `pkgs.replaceDependency` (grafting) works as a single `nix_derivation` escape hatch.
+- **Fixed-output derivations (FODs):** Upstream source tarballs (`fetchurl` / `fetchFromGitHub`) require `requires-network` (like `nix_substitute`) or a mirrored source cache, since they are content-addressed by output hash rather than inputs.
+- **Multi-output `.drv`s:** Real `nixpkgs` `.drv`s frequently produce multiple outputs (`out`, `dev`, `lib`, `man`). Supporting full `nixpkgs` rebuilds from `.drv`s requires extending `BAZEL_NIX_DRV_OUTPUTS` and `NixStoreInfo.outputs` from a single `out` to N named outputs per action (a small extension to [patches/bb_remote_execution/nix_store_runner.diff](patches/bb_remote_execution/nix_store_runner.diff) and [bazel/nix/rules.bzl](bazel/nix/rules.bzl)).
